@@ -1,288 +1,303 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Citizen Safety & Cyber Awareness System - A guided platform for understanding risks, preventing scams, and improving digital safety awareness."/>
+  <meta name="keywords" content="cybersecurity, scam prevention, citizen safety, fraud awareness, M-Pesa scams, phishing, digital safety"/>
+  <meta name="author" content="Citizen Safety System"/>
+  <title>Citizen Safety & Cyber Awareness System</title>
 
-<title>Citizen Guidance & Risk Prevention System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-<meta name="description" content="A structured citizen guidance system for risk prevention, scam awareness, and decision support workflows.">
-<meta name="keywords" content="cybersecurity, scam prevention, fraud awareness, citizen guidance system, risk prevention">
-<meta name="author" content="Citizen Guidance System">
+    body {
+      background: #0b1220;
+      color: #e6f1ff;
+      line-height: 1.6;
+    }
 
-<style>
-/* =======================
-   GLOBAL STYLES
-======================= */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #0f1a2e;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #1f2b45;
+    }
 
-body {
-    background: #0b1220;
-    color: #e6f1ff;
-}
+    .logo {
+      font-weight: bold;
+      color: #00d4ff;
+      font-size: 18px;
+    }
 
-/* =======================
-   HEADER
-======================= */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 25px;
-    background: #0f1a2b;
-    border-bottom: 1px solid #1f2a44;
-}
+    .nav-links a {
+      color: #e6f1ff;
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 14px;
+    }
 
-.logo {
-    font-weight: bold;
-    color: #00e5ff;
-    font-size: 18px;
-}
+    .nav-links a:hover {
+      color: #00d4ff;
+    }
 
-.status {
-    font-size: 12px;
-    padding: 5px 10px;
-    background: #123;
-    border: 1px solid #1f2a44;
-    border-radius: 5px;
-}
+    /* HERO */
+    .hero {
+      padding: 60px 20px;
+      text-align: center;
+    }
 
-/* =======================
-   NAVIGATION
-======================= */
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 10px 25px;
-    background: #0c1525;
-    border-bottom: 1px solid #1f2a44;
-}
+    .hero h1 {
+      font-size: 32px;
+      color: #00d4ff;
+      margin-bottom: 10px;
+    }
 
-nav a {
-    color: #cfe8ff;
-    text-decoration: none;
-    font-size: 14px;
-    padding: 6px 10px;
-    border-radius: 4px;
-}
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: #b8c7e0;
+    }
 
-nav a:hover {
-    background: #1a2a44;
-}
+    .cta {
+      margin-top: 20px;
+    }
 
-/* =======================
-   HERO DASHBOARD
-======================= */
-.hero {
-    padding: 40px 25px;
-    text-align: center;
-}
+    .cta button {
+      background: #00d4ff;
+      border: none;
+      padding: 12px 20px;
+      margin: 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
 
-.hero h1 {
-    font-size: 26px;
-    margin-bottom: 10px;
-}
+    .cta button:hover {
+      background: #00aacc;
+    }
 
-.hero p {
-    color: #9fb3c8;
-    margin-bottom: 25px;
-}
+    /* DASHBOARD */
+    .dashboard {
+      padding: 30px;
+    }
 
-/* Case input */
-.case-box {
-    max-width: 700px;
-    margin: auto;
-    background: #111c2e;
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid #1f2a44;
-}
+    .section-title {
+      color: #00d4ff;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
 
-.case-box textarea {
-    width: 100%;
-    height: 100px;
-    background: #0b1220;
-    border: 1px solid #1f2a44;
-    color: white;
-    padding: 10px;
-    border-radius: 6px;
-}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
 
-.case-box button {
-    margin-top: 10px;
-    padding: 10px 15px;
-    background: #00e5ff;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-}
+    .card {
+      background: #121d33;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #1f2b45;
+      transition: 0.3s;
+      cursor: pointer;
+    }
 
-/* =======================
-   QUICK HELP
-======================= */
-.section {
-    padding: 30px 25px;
-}
+    .card:hover {
+      border-color: #00d4ff;
+      transform: translateY(-3px);
+    }
 
-.section h2 {
-    margin-bottom: 15px;
-    font-size: 18px;
-    color: #00e5ff;
-}
+    .card h3 {
+      color: #00d4ff;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 10px;
-}
+    .card p {
+      font-size: 13px;
+      color: #b8c7e0;
+    }
 
-.card {
-    background: #111c2e;
-    padding: 15px;
-    border-radius: 8px;
-    border: 1px solid #1f2a44;
-    cursor: pointer;
-    transition: 0.2s;
-}
+    /* EMERGENCY */
+    .emergency {
+      background: #1a0f0f;
+      border: 1px solid #ff4d4d;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 10px;
+    }
 
-.card:hover {
-    background: #16243a;
-}
+    .emergency h2 {
+      color: #ff4d4d;
+      margin-bottom: 10px;
+    }
 
-/* =======================
-   WORKFLOW
-======================= */
-.workflow {
-    background: #0f1a2b;
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid #1f2a44;
-}
+    .emergency button {
+      background: #ff4d4d;
+      border: none;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
 
-.step {
-    margin: 10px 0;
-    color: #9fb3c8;
-}
-
-/* =======================
-   SERVICES
-======================= */
-.services {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 10px;
-}
-
-.service {
-    background: #111c2e;
-    padding: 15px;
-    border-radius: 8px;
-    border: 1px solid #1f2a44;
-}
-
-/* =======================
-   FOOTER
-======================= */
-footer {
-    text-align: center;
-    padding: 20px;
-    font-size: 12px;
-    color: #6f8aa6;
-    border-top: 1px solid #1f2a44;
-    margin-top: 30px;
-}
-</style>
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      border-top: 1px solid #1f2b45;
+      color: #b8c7e0;
+      font-size: 13px;
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-<header>
-    <div class="logo">Cyber Citizen Guidance System</div>
-    <div class="status">SYSTEM ACTIVE</div>
-</header>
-
-<!-- NAVIGATION -->
-<nav>
-    <a href="#">Home</a>
-    <a href="pages/quick-help/">Quick Help</a>
-    <a href="pages/case-categories/">Case Categories</a>
-    <a href="pages/training/">Training</a>
-    <a href="pages/tools/">Tools</a>
-    <a href="pages/workflow/">Workflow</a>
-    <a href="contact.html">Contact</a>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-    <h1>Citizen Guidance & Risk Prevention System</h1>
-    <p>Start a guided process to understand, manage, and prevent risk situations effectively.</p>
-
-    <div class="case-box">
-        <h3>Start a Case</h3>
-        <textarea placeholder="Describe your situation (e.g. fake job, scam, hacked account...)"></textarea>
-        <button>Start Guided Process</button>
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">Citizen Safety System</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="services.html">Services</a>
+      <a href="training.html">Training</a>
+      <a href="quick-help.html">Quick Help</a>
+      <a href="contact.html">Contact</a>
     </div>
-</section>
+  </div>
 
-<!-- QUICK HELP -->
-<section class="section">
-    <h2>Quick Emergency Help</h2>
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Citizen Safety & Cyber Awareness System</h1>
+    <p>
+      A guided system designed to help citizens understand risks, reduce harm,
+      and prevent future scams, fraud, and digital threats through structured support.
+    </p>
+
+    <div class="cta">
+      <button onclick="startCase()">Start Case</button>
+      <button onclick="quickHelp()">Get Immediate Help</button>
+      <button onclick="viewPrevention()">Prevention Guide</button>
+    </div>
+  </section>
+
+  <!-- EMERGENCY PANEL -->
+  <div class="emergency">
+    <h2>Emergency Guidance</h2>
+    <p>If you are currently being scammed or under threat:</p>
+    <button>Stop Payment</button>
+    <button>Report Issue</button>
+    <button>Secure Account</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section class="dashboard">
+
+    <h2 class="section-title">What do you need help with?</h2>
+
     <div class="grid">
-        <div class="card">I am being scammed</div>
-        <div class="card">I lost money</div>
-        <div class="card">My account is hacked</div>
-        <div class="card">Suspicious message</div>
-    </div>
-</section>
+      <div class="card">
+        <h3>Fake Jobs</h3>
+        <p>Overseas job scams, recruitment fraud, fake agencies.</p>
+      </div>
 
-<!-- CASE CATEGORIES -->
-<section class="section">
-    <h2>Case Categories</h2>
+      <div class="card">
+        <h3>M-Pesa Fraud</h3>
+        <p>Unauthorized transactions, fake reversals, mobile scams.</p>
+      </div>
+
+      <div class="card">
+        <h3>Phishing</h3>
+        <p>Fake links, messages, login pages, impersonation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Account Hacking</h3>
+        <p>Recovery guidance and prevention of account compromise.</p>
+      </div>
+
+      <div class="card">
+        <h3>Rental Scams</h3>
+        <p>Fake landlords, deposits fraud, property scams.</p>
+      </div>
+
+      <div class="card">
+        <h3>Blackmail</h3>
+        <p>Online threats, extortion, and manipulation cases.</p>
+      </div>
+
+      <div class="card">
+        <h3>Training</h3>
+        <p>Learn how to identify and prevent future risks.</p>
+      </div>
+
+      <div class="card">
+        <h3>Organizations</h3>
+        <p>Cyber awareness programs for institutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM FLOW -->
+  <section class="dashboard">
+    <h2 class="section-title">How the System Works</h2>
+
     <div class="grid">
-        <div class="card">Financial Scams</div>
-        <div class="card">Fake Jobs</div>
-        <div class="card">Phishing & Hacking</div>
-        <div class="card">Rental Fraud</div>
-        <div class="card">Identity Theft</div>
-        <div class="card">Business Fraud</div>
-    </div>
-</section>
+      <div class="card">
+        <h3>1. Identify Issue</h3>
+        <p>You describe your situation clearly.</p>
+      </div>
 
-<!-- WORKFLOW -->
-<section class="section">
-    <h2>Guided Workflow</h2>
-    <div class="workflow">
-        <div class="step">1. Identify the problem</div>
-        <div class="step">2. Assess risk level</div>
-        <div class="step">3. Provide guided actions</div>
-        <div class="step">4. Prevent future harm</div>
-        <div class="step">5. Follow-up support</div>
-    </div>
-</section>
+      <div class="card">
+        <h3>2. Risk Assessment</h3>
+        <p>We evaluate urgency and impact.</p>
+      </div>
 
-<!-- SERVICES -->
-<section class="section">
-    <h2>Professional Services</h2>
-    <div class="services">
-        <div class="service">Case Guidance</div>
-        <div class="service">Risk Assessment</div>
-        <div class="service">Cyber Awareness Training</div>
-        <div class="service">Organizational Training</div>
-    </div>
-</section>
+      <div class="card">
+        <h3>3. Guided Support</h3>
+        <p>You are guided through structured solutions.</p>
+      </div>
 
-<!-- FOOTER -->
-<footer>
-    Citizen Guidance & Risk Prevention System © 2026 | Built for Cyber Awareness & Safety
-</footer>
+      <div class="card">
+        <h3>4. Prevention</h3>
+        <p>We teach how to avoid future risks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Citizen Safety & Cyber Awareness System © 2026</p>
+    <p>Privacy • Terms • Disclaimer</p>
+  </footer>
+
+  <script>
+    function startCase() {
+      alert("Start Case: Redirecting to intake system...");
+    }
+
+    function quickHelp() {
+      alert("Quick Help: Opening emergency guidance...");
+    }
+
+    function viewPrevention() {
+      alert("Prevention Guide: Loading safety recommendations...");
+    }
+  </script>
 
 </body>
 </html>
